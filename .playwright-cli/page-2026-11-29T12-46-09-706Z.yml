@@ -1,0 +1,38 @@
+- generic [active] [ref=f6e1]:
+  - generic [ref=f6e4]:
+    - generic [ref=f6e5]:
+      - heading "Instellingen" [level=1] [ref=f6e7]
+      - generic [ref=f6e8]:
+        - generic [ref=f6e24]:
+          - paragraph [ref=f6e25]: Jouw Beer
+          - paragraph [ref=f6e26]: Tasbeer
+          - paragraph [ref=f6e27]: €4,99/mnd
+        - generic [ref=f6e28]:
+          - generic [ref=f6e29]:
+            - generic [ref=f6e30]:
+              - paragraph [ref=f6e31]: Laat anderen zien dat Beer een AI is
+              - paragraph [ref=f6e32]: Anderen zien niet dat Beer een AI is.
+            - switch "Laat anderen zien dat Beer een AI is" [ref=f6e33]
+          - paragraph [ref=f6e35]: Standaard uitgeschakeld.
+        - generic [ref=f6e36]:
+          - paragraph [ref=f6e37]: Account
+          - generic [ref=f6e38]:
+            - generic [ref=f6e39]:
+              - generic [ref=f6e40]: E-mailadres
+              - generic [ref=f6e41]: j.de.vries@email.nl
+            - generic [ref=f6e42]:
+              - generic [ref=f6e43]: Factuurnummer
+              - generic [ref=f6e44]: BEE-2024-004782
+            - generic [ref=f6e45]:
+              - generic [ref=f6e46]: Lid sinds
+              - generic [ref=f6e47]: 14 oktober 2024
+        - button "Abonnement opzeggen" [ref=f6e49]
+    - navigation "Navigatie" [ref=f6e50]:
+      - generic [ref=f6e51]:
+        - link "Beer" [ref=f6e52] [cursor=pointer]:
+          - /url: /home
+        - link "Gesprekken" [ref=f6e64] [cursor=pointer]:
+          - /url: /gesprek/1
+        - link "Instellingen" [ref=f6e72] [cursor=pointer]:
+          - /url: /instellingen
+  - button "Unauthorized" [ref=f6e81] [cursor=pointer]

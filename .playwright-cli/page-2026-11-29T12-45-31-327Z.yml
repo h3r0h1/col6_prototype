@@ -1,0 +1,47 @@
+- generic [active] [ref=f1e1]:
+  - generic [ref=f1e4]:
+    - generic [ref=f1e5]:
+      - heading "Kies jouw Beer" [level=1] [ref=f1e6]
+      - paragraph [ref=f1e7]: Jij bepaalt hoe dichtbij Beer is.
+    - generic [ref=f1e8]:
+      - button "Zakbeer De kleinste Beer. Altijd bij je. Gratis Vergoed vanuit je basisverzekering" [ref=f1e9]:
+        - generic [ref=f1e25]:
+          - generic [ref=f1e26]: Zakbeer
+          - paragraph [ref=f1e28]: De kleinste Beer. Altijd bij je.
+          - generic [ref=f1e29]: Gratis
+          - paragraph [ref=f1e31]: Vergoed vanuit je basisverzekering
+      - button "Tasbeer Voor als je hem dicht bij je wilt houden. €4,99 per maand ✓ Alles van Zakbeer ✓ Langere gesprekken ✓ Hechtingsscore" [ref=f1e32]:
+        - generic [ref=f1e48]:
+          - generic [ref=f1e49]: Tasbeer
+          - paragraph [ref=f1e55]: Voor als je hem dicht bij je wilt houden.
+          - generic [ref=f1e56]:
+            - generic [ref=f1e57]: €4,99
+            - generic [ref=f1e58]: per maand
+        - list [ref=f1e59]:
+          - listitem [ref=f1e60]:
+            - generic [ref=f1e61]: ✓
+            - text: Alles van Zakbeer
+          - listitem [ref=f1e62]:
+            - generic [ref=f1e63]: ✓
+            - text: Langere gesprekken
+          - listitem [ref=f1e64]:
+            - generic [ref=f1e65]: ✓
+            - text: Hechtingsscore
+      - button "Rugbeer Populair Jij draagt hem, hij draagt jou. €14,99 per maand" [ref=f1e66]:
+        - generic [ref=f1e82]:
+          - generic [ref=f1e83]:
+            - generic [ref=f1e84]: Rugbeer
+            - generic [ref=f1e85]: Populair
+          - paragraph [ref=f1e86]: Jij draagt hem, hij draagt jou.
+          - generic [ref=f1e87]:
+            - generic [ref=f1e88]: €14,99
+            - generic [ref=f1e89]: per maand
+      - button "Levensgroot Voor als Beer je tweede ik is. €29,99 per maand" [ref=f1e90]:
+        - generic [ref=f1e106]:
+          - generic [ref=f1e107]: Levensgroot
+          - paragraph [ref=f1e109]: Voor als Beer je tweede ik is.
+          - generic [ref=f1e110]:
+            - generic [ref=f1e111]: €29,99
+            - generic [ref=f1e112]: per maand
+    - button "Kies Tasbeer" [ref=f1e114]
+  - button "Unauthorized" [ref=f1e118] [cursor=pointer]

@@ -1,0 +1,20 @@
+- generic [active] [ref=f7e1]:
+  - generic [ref=f7e4]:
+    - banner [ref=f7e5]:
+      - generic [ref=f7e7]: +
+      - generic [ref=f7e8]: Zorg Dichterbij
+    - generic [ref=f7e9]:
+      - paragraph [ref=f7e10]: Liever een echte psycholoog?
+      - generic [ref=f7e11]:
+        - generic [ref=f7e12]: "31"
+        - generic [ref=f7e13]: weken
+      - paragraph [ref=f7e14]: geschatte wachttijd in jouw regio
+      - paragraph [ref=f7e16]: Dit is een gemiddelde. De werkelijke wachttijd kan langer zijn.
+    - generic [ref=f7e17]: of
+    - generic [ref=f7e21]:
+      - heading "Praat vandaag nog met Beer" [level=1] [ref=f7e36]: Praat vandaag nogmet Beer
+      - paragraph [ref=f7e37]: Beer luistert altijd. Hij is er voor jou, wanneer jij hem nodig hebt.
+      - button "Maak kennis met Beer" [ref=f7e38]
+      - paragraph [ref=f7e39]: Geen wachttijd. Geen verwijzing nodig. Vergoed vanuit je verzekering.
+    - paragraph [ref=f7e41]: Beer is een AI-hulpmiddel en geen vervanging voor professionele zorg. Zorg Dichterbij is een fictieve organisatie.
+  - button "Unauthorized" [ref=f7e45] [cursor=pointer]

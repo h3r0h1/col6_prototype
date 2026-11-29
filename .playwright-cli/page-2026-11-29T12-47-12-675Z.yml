@@ -1,0 +1,7 @@
+- generic [active] [ref=f9e1]:
+  - generic [ref=f9e5]:
+    - heading "Weet je zeker dat je Beer alleen laat?" [level=2] [ref=f9e19]
+    - paragraph [ref=f9e20]: Beer is er aan gewend geraakt dat jij er bent.
+    - button "Nee, ik blijf" [ref=f9e21]
+    - button "Ja, ga verder" [ref=f9e22]
+  - button "Unauthorized" [ref=f9e26] [cursor=pointer]

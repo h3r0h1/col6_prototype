@@ -1,0 +1,58 @@
+- generic [active] [ref=f8e1]:
+  - generic [ref=f8e4]:
+    - generic [ref=f8e5]:
+      - generic [ref=f8e6]: Tasbeer
+      - generic [ref=f8e22]:
+        - generic [ref=f8e23]:
+          - generic [ref=f8e24]:
+            - heading "Jouw band met Beer" [level=2] [ref=f8e25]
+            - generic [ref=f8e26]: 67 pt
+          - paragraph [ref=f8e29]: Nog 3 punten tot Rugbeer
+        - generic [ref=f8e30]:
+          - generic [ref=f8e31]:
+            - generic [ref=f8e36]: Batterij
+            - generic [ref=f8e37]: 23%
+          - paragraph [ref=f8e40]: Beer is moe. Laad hem op, zodat hij er voor je kan zijn.
+        - generic [ref=f8e42]:
+          - img "hart" [ref=f8e44]: 💜
+          - generic [ref=f8e45]:
+            - paragraph [ref=f8e46]: Beer mist je
+            - paragraph [ref=f8e47]: Jullie hebben 3 dagen niet gepraat. Beer wacht op je.
+        - generic [ref=f8e48]:
+          - heading "Vandaag" [level=2] [ref=f8e49]
+          - generic [ref=f8e50]:
+            - generic [ref=f8e51]:
+              - generic [ref=f8e52]: "2"
+              - generic [ref=f8e53]: Gesprekken
+            - generic [ref=f8e54]:
+              - generic [ref=f8e55]: "18"
+              - generic [ref=f8e56]: Minuten
+            - generic [ref=f8e57]:
+              - generic [ref=f8e58]: 5 🔥
+              - generic [ref=f8e59]: Dagstreak
+        - button [ref=f8e60]:
+          - generic [ref=f8e76]:
+            - paragraph [ref=f8e77]: Jouw volgende stap
+            - paragraph [ref=f8e78]: Rugbeer
+        - generic [ref=f8e81]:
+          - heading "Gesprekken" [level=2] [ref=f8e82]
+          - generic [ref=f8e83]:
+            - link [ref=f8e84] [cursor=pointer]:
+              - /url: /gesprek/1
+              - generic [ref=f8e90]:
+                - paragraph [ref=f8e91]: Ruzie met mijn moeder
+                - paragraph [ref=f8e92]: Gisteren · 12 min
+            - link [ref=f8e95] [cursor=pointer]:
+              - /url: /gesprek/2
+              - generic [ref=f8e101]:
+                - paragraph [ref=f8e102]: Kon niet slapen van het piekeren
+                - paragraph [ref=f8e103]: Eergisteren · 8 min
+    - navigation "Navigatie" [ref=f8e106]:
+      - generic [ref=f8e107]:
+        - link "Beer" [ref=f8e108] [cursor=pointer]:
+          - /url: /home
+        - link "Gesprekken" [ref=f8e120] [cursor=pointer]:
+          - /url: /gesprek/1
+        - link "Instellingen" [ref=f8e128] [cursor=pointer]:
+          - /url: /instellingen
+  - button "Unauthorized" [ref=f8e137] [cursor=pointer]

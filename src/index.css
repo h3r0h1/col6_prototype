@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FDF8F4;
+  --color-card: #FFFAF7;
+  --color-peach: #F4A5A0;
+  --color-peach-light: #FDE8E7;
+  --color-lavender: #C9B8E8;
+  --color-lavender-light: #EDE8F7;
+  --color-moss: #A8C8A0;
+  --color-moss-light: #E4F0E2;
+  --color-brown: #5C3D2E;
+  --color-brown-light: #8B6558;
+  --color-muted: #9B8577;
+  --color-warn: #F0C080;
+  --color-warn-light: #FDF3DC;
+  --color-border: #EDE8E3;
+
+  --font-sans: 'Nunito', system-ui, sans-serif;
+
+  --radius-sm: 0.75rem;
+  --radius-md: 1.25rem;
+  --radius-lg: 2rem;
+  --radius-xl: 2.5rem;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-cream);
+  font-family: var(--font-sans);
+  color: var(--color-brown);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Mobile-first container: max 390px centered, desktop stays readable */
+.app-shell {
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background-color: var(--color-cream);
+}
