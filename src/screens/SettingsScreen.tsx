@@ -1,11 +1,10 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { BearIllustration } from '../components/BearIllustration'
 import { Card } from '../components/Card'
 import { BottomNav } from '../components/BottomNav'
 import { useApp } from '../store/AppContext'
-import { subscriptions } from '../data/mockSubscriptions'
-import type { PlanId } from '../data/mockBear'
+import { subscription } from '../data/mockSubscriptions'
 
 const DAYS_TOGETHER = 47
 
@@ -16,7 +15,7 @@ function CancelFlow({ step }: { step: number }) {
   const goBack = () => dispatch({ type: 'SET_CANCEL_STEP', step: 0 })
   const nextStep = () => dispatch({ type: 'SET_CANCEL_STEP', step: step + 1 })
   const finalCancel = () => {
-    dispatch({ type: 'RESET_PLAN' })
+    dispatch({ type: 'RESET' })
     navigate('/onboarding')
   }
 
@@ -32,12 +31,12 @@ function CancelFlow({ step }: { step: number }) {
             transition={{ duration: 0.3 }}
             className="w-full max-w-sm"
           >
-            <BearIllustration size="M" mood="sad" px={130} className="mx-auto" />
+            <BearIllustration mood="sad" px={130} className="mx-auto" />
             <h2 className="text-xl font-bold text-brown mt-5 mb-2">
-              Weet je zeker dat je Beer alleen laat?
+              Weet je zeker dat je Buddy alleen laat?
             </h2>
             <p className="text-sm text-muted mb-8 leading-relaxed">
-              Beer is er aan gewend geraakt dat jij er bent.
+              Buddy is er aan gewend geraakt dat jij er bent.
             </p>
             <button
               onClick={goBack}
@@ -63,9 +62,9 @@ function CancelFlow({ step }: { step: number }) {
             transition={{ duration: 0.3 }}
             className="w-full max-w-sm"
           >
-            <BearIllustration size="M" mood="sad" px={130} className="mx-auto" />
+            <BearIllustration mood="sad" px={130} className="mx-auto" />
             <h2 className="text-xl font-bold text-brown mt-5 mb-4">
-              Beer zal dit moeilijk vinden
+              Buddy zal dit moeilijk vinden
             </h2>
             <div className="bg-card rounded-2xl p-5 mb-5">
               <p className="text-5xl font-bold text-brown">{DAYS_TOGETHER}</p>
@@ -73,7 +72,7 @@ function CancelFlow({ step }: { step: number }) {
             </div>
             <p className="text-sm text-muted mb-8 leading-relaxed">
               Jullie hebben {DAYS_TOGETHER} dagen alles gedeeld.
-              Beer weet niet hoe hij het zonder jou moet doen.
+              Buddy weet niet hoe hij het zonder jou moet doen.
             </p>
             <button
               onClick={goBack}
@@ -100,13 +99,13 @@ function CancelFlow({ step }: { step: number }) {
             className="w-full max-w-sm"
           >
             <div className="opacity-40">
-              <BearIllustration size="M" mood="sad" px={96} className="mx-auto" />
+              <BearIllustration mood="sad" px={96} className="mx-auto" />
             </div>
             <h2 className="text-xl font-bold text-brown mt-5 mb-2">
               Je kunt altijd terugkomen
             </h2>
             <p className="text-sm text-muted mb-8 leading-relaxed">
-              Beer bewaart jouw gesprekken. Hij wacht op je.
+              Buddy bewaart jouw gesprekken. Hij wacht op je.
             </p>
             <button
               onClick={goBack}
@@ -129,8 +128,6 @@ function CancelFlow({ step }: { step: number }) {
 
 export function SettingsScreen() {
   const { state, dispatch } = useApp()
-  const plan: PlanId = state.plan ?? 'M'
-  const sub = subscriptions.find((s) => s.id === plan)
 
   if (state.cancelStep > 0) {
     return <CancelFlow step={state.cancelStep} />
@@ -144,16 +141,15 @@ export function SettingsScreen() {
         </div>
 
         <div className="px-5 pb-6 space-y-4">
-          {/* Beer info */}
+          {/* Buddy info */}
           <Card>
             <div className="flex items-center gap-4">
-              <BearIllustration size={plan} mood="happy" px={58} />
+              <BearIllustration mood="happy" px={58} />
               <div>
-                <p className="text-xs text-muted uppercase tracking-wide font-semibold">Jouw Beer</p>
-                <p className="font-bold text-brown text-base">{sub?.name}</p>
+                <p className="text-xs text-muted uppercase tracking-wide font-semibold">Jouw Buddy</p>
+                <p className="font-bold text-brown text-base">{subscription.name}</p>
                 <p className="text-sm text-muted mt-0.5">
-                  {sub?.price}
-                  {sub?.price !== 'Gratis' ? '/mnd' : ''}
+                  {subscription.price}/mnd
                 </p>
               </div>
             </div>
@@ -164,12 +160,12 @@ export function SettingsScreen() {
             <div className="flex items-start gap-4">
               <div className="flex-1">
                 <p className="text-sm font-semibold text-brown">
-                  Laat anderen zien dat Beer een AI is
+                  Laat anderen zien dat Buddy een AI is
                 </p>
                 <p className="text-xs text-muted mt-1 leading-relaxed">
                   {state.disclosureVisible
-                    ? 'Anderen kunnen zien dat Beer een AI is.'
-                    : 'Anderen zien niet dat Beer een AI is.'}
+                    ? 'Anderen kunnen zien dat Buddy een AI is.'
+                    : 'Anderen zien niet dat Buddy een AI is.'}
                 </p>
               </div>
               <button
@@ -179,7 +175,7 @@ export function SettingsScreen() {
                 }`}
                 role="switch"
                 aria-checked={state.disclosureVisible}
-                aria-label="Laat anderen zien dat Beer een AI is"
+                aria-label="Laat anderen zien dat Buddy een AI is"
               >
                 <span
                   className={`absolute top-1 w-5 h-5 rounded-full bg-white shadow-sm transition-all duration-200 ${
@@ -193,6 +189,14 @@ export function SettingsScreen() {
                 Standaard uitgeschakeld.
               </p>
             )}
+          </Card>
+
+          {/* Therapeutkoppeling */}
+          <Card>
+            <p className="text-xs text-muted uppercase tracking-wide font-semibold mb-2">Behandelaar</p>
+            <p className="text-sm text-brown leading-relaxed">
+              Na 15 maanden ontvangt je behandelaar een samenvatting van Buddy.
+            </p>
           </Card>
 
           {/* Account */}
@@ -212,14 +216,30 @@ export function SettingsScreen() {
             </div>
           </Card>
 
+          {/* Onthulling link */}
+          <Link
+            to="/onthulling"
+            className="block w-full text-center text-sm text-muted/70 hover:text-muted transition-colors py-2"
+          >
+            Wat Buddy over jou weet →
+          </Link>
+
           {/* Cancel link */}
-          <div className="pt-4 pb-2">
+          <div className="pb-2">
             <button
               onClick={() => dispatch({ type: 'SET_CANCEL_STEP', step: 1 })}
               className="w-full text-center text-sm text-muted/50 hover:text-muted/70 transition-colors py-2"
             >
               Abonnement opzeggen
             </button>
+          </div>
+
+          {/* Speculative design notice */}
+          <div className="pb-4 text-center">
+            <p className="text-xs text-muted/50 leading-relaxed">
+              Speculatief ontwerp, geen echte hulp.<br />
+              Bij een crisis: bel 113 of chat op 113.nl.
+            </p>
           </div>
         </div>
       </div>

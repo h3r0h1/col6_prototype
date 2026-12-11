@@ -1,24 +1,12 @@
-import type { PlanId } from '../data/mockBear'
-
 export type BearMood = 'happy' | 'sad' | 'sleeping'
 
-const SIZE_PX: Record<PlanId, number> = {
-  S: 48,
-  M: 96,
-  L: 128,
-  XL: 180,
-}
-
 interface Props {
-  size?: PlanId
   mood?: BearMood
   px?: number
   className?: string
 }
 
-export function BearIllustration({ size = 'M', mood = 'happy', px, className = '' }: Props) {
-  const dim = px ?? SIZE_PX[size]
-
+export function BearIllustration({ mood = 'happy', px = 96, className = '' }: Props) {
   const eyes =
     mood === 'sleeping' ? (
       <>
@@ -67,8 +55,8 @@ export function BearIllustration({ size = 'M', mood = 'happy', px, className = '
 
   return (
     <svg
-      width={dim}
-      height={dim}
+      width={px}
+      height={px}
       viewBox="0 0 120 110"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"

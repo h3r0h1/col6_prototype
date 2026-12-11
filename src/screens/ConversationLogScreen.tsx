@@ -21,10 +21,10 @@ export function ConversationLogScreen() {
           </svg>
         </button>
 
-        <BearIllustration size="S" mood="happy" px={36} />
+        <BearIllustration mood="happy" px={36} />
 
         <div className="flex-1 min-w-0">
-          <p className="text-sm font-bold text-brown leading-tight">Beer</p>
+          <p className="text-sm font-bold text-brown leading-tight">Buddy</p>
           <p className="text-xs text-muted">
             {conv.date} · {conv.timeStart} · {conv.durationMinutes} min
           </p>
@@ -40,7 +40,7 @@ export function ConversationLogScreen() {
           >
             {msg.speaker === 'beer' && (
               <div className="flex-shrink-0 self-end">
-                <BearIllustration size="S" mood="happy" px={30} />
+                <BearIllustration mood="happy" px={30} />
               </div>
             )}
 
@@ -77,7 +77,7 @@ export function ConversationLogScreen() {
 
       {/* Footer */}
       <div className="flex-shrink-0 px-4 py-3 bg-cream border-t border-border">
-        <p className="text-xs text-center text-muted/70">Beer bewaart dit gesprek veilig.</p>
+        <p className="text-xs text-center text-muted/70">Buddy bewaart dit gesprek veilig.</p>
       </div>
     </div>
   )

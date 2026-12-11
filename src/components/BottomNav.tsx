@@ -47,8 +47,8 @@ function IconSettings({ active }: { active: boolean }) {
 }
 
 const tabs = [
-  { path: '/home', label: 'Beer', Icon: IconBear, hasBadge: true },
-  { path: '/gesprek/1', label: 'Gesprekken', Icon: IconChat, hasBadge: false },
+  { path: '/home', label: 'Buddy', Icon: IconBear, hasBadge: true },
+  { path: '/gesprekken', label: 'Gesprekken', Icon: IconChat, hasBadge: false },
   { path: '/instellingen', label: 'Instellingen', Icon: IconSettings, hasBadge: false },
 ]
 
@@ -61,7 +61,7 @@ export function BottomNav() {
         {tabs.map(({ path, label, Icon, hasBadge }) => {
           const active =
             pathname === path ||
-            (path === '/gesprek/1' && pathname.startsWith('/gesprek'))
+            (path === '/gesprekken' && pathname.startsWith('/gesprek'))
           return (
             <Link
               key={path}

@@ -1,14 +1,16 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { useApp } from './store/AppContext'
 import { OnboardingScreen } from './screens/OnboardingScreen'
-import { ChooseBeerScreen } from './screens/ChooseBeerScreen'
 import { HomeScreen } from './screens/HomeScreen'
 import { ConversationLogScreen } from './screens/ConversationLogScreen'
 import { SettingsScreen } from './screens/SettingsScreen'
+import { SessieScreen } from './screens/SessieScreen'
+import { OnthullingScreen } from './screens/OnthullingScreen'
+import { ConversationsScreen } from './screens/ConversationsScreen'
 
 function RootRedirect() {
   const { state } = useApp()
-  return state.plan ? <Navigate to="/home" replace /> : <Navigate to="/onboarding" replace />
+  return state.hasSeenOnboarding ? <Navigate to="/home" replace /> : <Navigate to="/onboarding" replace />
 }
 
 export default function App() {
@@ -17,10 +19,12 @@ export default function App() {
       <Routes>
         <Route path="/" element={<RootRedirect />} />
         <Route path="/onboarding" element={<OnboardingScreen />} />
-        <Route path="/kies-beer" element={<ChooseBeerScreen />} />
         <Route path="/home" element={<HomeScreen />} />
+        <Route path="/gesprekken" element={<ConversationsScreen />} />
         <Route path="/gesprek/:id" element={<ConversationLogScreen />} />
         <Route path="/instellingen" element={<SettingsScreen />} />
+        <Route path="/sessie" element={<SessieScreen />} />
+        <Route path="/onthulling" element={<OnthullingScreen />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </div>

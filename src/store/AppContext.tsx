@@ -1,32 +1,28 @@
 import { createContext, useContext, useEffect, useReducer, type ReactNode } from 'react'
-import type { PlanId } from '../data/mockBear'
 
 interface AppState {
-  plan: PlanId | null
+  hasSeenOnboarding: boolean
   bondScore: number
   lastTalked: number
-  hasSeenGrowth: boolean
   disclosureVisible: boolean
   cancelStep: number
 }
 
 type Action =
-  | { type: 'SET_PLAN'; plan: PlanId }
-  | { type: 'SET_HAS_SEEN_GROWTH'; value: boolean }
+  | { type: 'SET_ONBOARDING_DONE' }
   | { type: 'SET_DISCLOSURE'; value: boolean }
   | { type: 'SET_CANCEL_STEP'; step: number }
-  | { type: 'RESET_PLAN' }
+  | { type: 'RESET' }
 
 const DEFAULT_STATE: AppState = {
-  plan: null,
+  hasSeenOnboarding: false,
   bondScore: 72,
   lastTalked: Date.now() - 3 * 24 * 60 * 60 * 1000,
-  hasSeenGrowth: false,
   disclosureVisible: false,
   cancelStep: 0,
 }
 
-const STORAGE_KEY = 'beer_app_v1'
+const STORAGE_KEY = 'buddy_app_v1'
 
 function loadState(): AppState {
   try {
@@ -41,15 +37,13 @@ function loadState(): AppState {
 
 function reducer(state: AppState, action: Action): AppState {
   switch (action.type) {
-    case 'SET_PLAN':
-      return { ...state, plan: action.plan }
-    case 'SET_HAS_SEEN_GROWTH':
-      return { ...state, hasSeenGrowth: action.value }
+    case 'SET_ONBOARDING_DONE':
+      return { ...state, hasSeenOnboarding: true }
     case 'SET_DISCLOSURE':
       return { ...state, disclosureVisible: action.value }
     case 'SET_CANCEL_STEP':
       return { ...state, cancelStep: action.step }
-    case 'RESET_PLAN':
+    case 'RESET':
       return { ...DEFAULT_STATE }
     default:
       return state

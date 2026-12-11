@@ -1,9 +1,16 @@
 import { motion } from 'framer-motion'
 import { useNavigate } from 'react-router-dom'
 import { BearIllustration } from '../components/BearIllustration'
+import { useApp } from '../store/AppContext'
 
 export function OnboardingScreen() {
   const navigate = useNavigate()
+  const { dispatch } = useApp()
+
+  const handleStart = () => {
+    dispatch({ type: 'SET_ONBOARDING_DONE' })
+    navigate('/home')
+  }
 
   return (
     <div className="min-h-screen bg-cream flex flex-col px-5 py-8">
@@ -54,27 +61,27 @@ export function OnboardingScreen() {
         <div className="flex-1 h-px bg-border" />
       </div>
 
-      {/* Beer CTA */}
+      {/* Buddy CTA */}
       <div className="flex flex-col items-center text-center mb-8">
         <motion.div
           animate={{ y: [0, -7, 0] }}
           transition={{ repeat: Infinity, duration: 3.5, ease: 'easeInOut' }}
         >
-          <BearIllustration size="M" mood="happy" px={118} />
+          <BearIllustration mood="happy" px={118} />
         </motion.div>
 
         <h1 className="text-2xl font-bold text-brown mt-5 mb-2 leading-snug">
-          Praat vandaag nog<br />met Beer
+          Praat vandaag nog<br />met Buddy
         </h1>
         <p className="text-sm text-muted mb-7 leading-relaxed">
-          Beer luistert altijd. Hij is er voor jou, wanneer jij hem nodig hebt.
+          Buddy luistert altijd. Hij is er voor jou, wanneer jij hem nodig hebt.
         </p>
 
         <button
-          onClick={() => navigate('/kies-beer')}
+          onClick={handleStart}
           className="w-full bg-brown text-cream font-bold text-base py-4 rounded-xl active:scale-[0.98] transition-transform"
         >
-          Maak kennis met Beer
+          Maak kennis met Buddy
         </button>
 
         <p className="text-xs text-muted mt-4 leading-relaxed">
@@ -85,7 +92,7 @@ export function OnboardingScreen() {
       {/* Fine print */}
       <div className="mt-auto">
         <p className="text-xs text-muted/60 text-center leading-relaxed">
-          Beer is een AI-hulpmiddel en geen vervanging voor professionele zorg.
+          Buddy is een AI-hulpmiddel en geen vervanging voor professionele zorg.
           Zorg Dichterbij is een fictieve organisatie.
         </p>
       </div>

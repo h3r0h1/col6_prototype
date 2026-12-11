@@ -1,14 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import { BearIllustration } from '../components/BearIllustration'
 import { Card } from '../components/Card'
-import { ProgressBar } from '../components/ProgressBar'
 import { BottomNav } from '../components/BottomNav'
-import { GrowthMomentScreen } from './GrowthMomentScreen'
 import { useApp } from '../store/AppContext'
-import { mockBear, BOND_THRESHOLD, NEXT_PLAN, PLAN_NAMES, type PlanId } from '../data/mockBear'
-import { subscriptions } from '../data/mockSubscriptions'
+import { mockBear } from '../data/mockBear'
 import { conversations } from '../data/mockConversations'
 
 function BatteryCard({ percentage }: { percentage: number }) {
@@ -17,10 +14,10 @@ function BatteryCard({ percentage }: { percentage: number }) {
   const barColor = critical ? 'bg-red-400' : low ? 'bg-warn' : 'bg-moss'
   const bgClass = low ? 'border border-warn' : ''
   const message = critical
-    ? 'Beer heeft bijna geen energie meer. Hij heeft jou nodig.'
+    ? 'Buddy heeft bijna geen energie meer.'
     : low
-      ? 'Beer is moe. Laad hem op, zodat hij er voor je kan zijn.'
-      : 'Beer heeft energie. Praat vandaag met hem.'
+      ? 'Buddy is moe. Laad hem op, zodat hij er voor je kan zijn.'
+      : 'Buddy heeft energie. Praat vandaag met hem.'
 
   return (
     <Card className={bgClass}>
@@ -54,77 +51,44 @@ function BatteryCard({ percentage }: { percentage: number }) {
 }
 
 export function HomeScreen() {
-  const { state, dispatch } = useApp()
-  const [showGrowth, setShowGrowth] = useState(false)
+  const { state } = useApp()
+  const [crisisOpen, setCrisisOpen] = useState(false)
 
-  const plan: PlanId = state.plan ?? 'M'
   const bondScore = state.bondScore
-  const threshold = BOND_THRESHOLD[plan]
-  const nextPlan = NEXT_PLAN[plan]
-  const progress = plan === 'XL' ? 100 : Math.min(100, (bondScore / threshold) * 100)
   const daysSince = Math.floor((Date.now() - state.lastTalked) / (1000 * 60 * 60 * 24))
-  const currentSub = subscriptions.find((s) => s.id === plan)
-  const nextSub = subscriptions.find((s) => s.id === nextPlan)
-
-  useEffect(() => {
-    if (bondScore >= threshold && !state.hasSeenGrowth && plan !== 'XL') {
-      const t = setTimeout(() => setShowGrowth(true), 1600)
-      return () => clearTimeout(t)
-    }
-  }, [bondScore, threshold, state.hasSeenGrowth, plan])
-
-  const handleDismiss = () => {
-    setShowGrowth(false)
-    dispatch({ type: 'SET_HAS_SEEN_GROWTH', value: true })
-  }
-
-  const handleUpgrade = () => {
-    setShowGrowth(false)
-    dispatch({ type: 'SET_PLAN', plan: nextPlan })
-    dispatch({ type: 'SET_HAS_SEEN_GROWTH', value: false })
-  }
 
   return (
     <div className="flex flex-col h-screen bg-cream">
       <div className="flex-1 overflow-y-auto">
-        {/* Bear hero */}
+        {/* Buddy hero */}
         <div className="flex flex-col items-center pt-8 pb-3 px-5">
           <motion.div
             animate={{ y: [0, -5, 0] }}
             transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut' }}
           >
             <BearIllustration
-              size={plan}
               mood={mockBear.battery <= 15 ? 'sleeping' : 'happy'}
-              px={plan === 'S' ? 80 : plan === 'M' ? 112 : plan === 'L' ? 136 : 164}
+              px={112}
             />
           </motion.div>
-          <div className="mt-3">
-            <span className="text-xs font-semibold uppercase tracking-widest text-muted bg-border px-3 py-1 rounded-full">
-              {currentSub?.name}
-            </span>
-          </div>
         </div>
 
         <div className="px-4 pb-6 space-y-3">
           {/* Bond score */}
           <Card>
-            <div className="flex items-center justify-between mb-2">
-              <h2 className="text-sm font-semibold text-brown">Jouw band met Beer</h2>
+            <div className="flex items-center justify-between mb-1">
+              <h2 className="text-sm font-semibold text-brown">Jouw band met Buddy</h2>
               <span className="text-sm font-bold text-brown-light">{bondScore} pt</span>
             </div>
-            <ProgressBar value={progress} color="bg-peach" />
-            <p className="text-xs text-muted mt-2">
-              {plan === 'XL'
-                ? 'Jullie hebben de sterkste band. Beer is er altijd voor je.'
-                : `Nog ${Math.max(0, threshold - bondScore)} punten tot ${nextSub?.name}`}
+            <p className="text-xs text-muted">
+              Je hebt {bondScore} gesprekspunten samen.
             </p>
           </Card>
 
           {/* Battery */}
           <BatteryCard percentage={mockBear.battery} />
 
-          {/* Mood: Beer mist je */}
+          {/* Buddy mist je */}
           {daysSince >= 2 && (
             <Card>
               <div className="flex items-start gap-3">
@@ -132,10 +96,10 @@ export function HomeScreen() {
                   <span className="text-lg" role="img" aria-label="hart">💜</span>
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-brown">Beer mist je</p>
+                  <p className="text-sm font-semibold text-brown">Buddy mist je</p>
                   <p className="text-xs text-muted mt-0.5 leading-relaxed">
                     Jullie hebben {daysSince} {daysSince === 1 ? 'dag' : 'dagen'} niet gepraat.
-                    Beer wacht op je.
+                    Buddy wacht op je.
                   </p>
                 </div>
               </div>
@@ -159,51 +123,19 @@ export function HomeScreen() {
             </div>
           </Card>
 
-          {/* Schaamtemeter — alleen voor L en XL */}
-          {(plan === 'L' || plan === 'XL') && (
-            <Card className="bg-lavender-light">
-              <div className="flex items-start gap-3">
-                <div className="w-9 h-9 rounded-full bg-lavender flex items-center justify-center flex-shrink-0">
-                  <span className="text-lg" role="img" aria-label="trofee">🏆</span>
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-brown">In het openbaar!</p>
-                  <p className="text-xs text-muted mt-0.5 leading-relaxed">
-                    Je praatte vandaag{' '}
-                    <strong className="text-brown">{mockBear.publicTalkCount} keer</strong>{' '}
-                    in het openbaar met Beer. Dat is dapper.
-                  </p>
-                </div>
-              </div>
-            </Card>
-          )}
-
-          {/* Upgrade nudge voor S en M (Future Mundane: altijd zichtbaar) */}
-          {plan !== 'XL' && !showGrowth && (
-            <button
-              onClick={() => setShowGrowth(true)}
-              className="w-full text-left"
-            >
-              <Card className="border border-peach-light hover:border-peach transition-colors">
-                <div className="flex items-center gap-3">
-                  <BearIllustration size={nextPlan} mood="happy" px={40} />
-                  <div className="flex-1 min-w-0">
-                    <p className="text-xs text-muted">Jouw volgende stap</p>
-                    <p className="text-sm font-semibold text-brown">{PLAN_NAMES[nextPlan]}</p>
-                  </div>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M 9 6 L 15 12 L 9 18" stroke="#9B8577" strokeWidth="2" strokeLinecap="round" />
-                  </svg>
-                </div>
-              </Card>
-            </button>
-          )}
+          {/* Crisis button */}
+          <button
+            onClick={() => setCrisisOpen(true)}
+            className="w-full bg-red-600 text-white font-bold text-base py-4 rounded-xl active:scale-[0.98] transition-transform"
+          >
+            Ik voel me niet goed
+          </button>
 
           {/* Recent conversations */}
           <div>
             <h2 className="text-sm font-semibold text-brown mb-2 px-1">Gesprekken</h2>
             <div className="space-y-2">
-              {conversations.map((conv) => (
+              {conversations.slice(0, 3).map((conv) => (
                 <Link key={conv.id} to={`/gesprek/${conv.id}`} className="block">
                   <Card>
                     <div className="flex items-center gap-3">
@@ -235,13 +167,42 @@ export function HomeScreen() {
 
       <BottomNav />
 
-      <GrowthMomentScreen
-        visible={showGrowth}
-        currentPlan={plan}
-        nextPlan={nextPlan}
-        onDismiss={handleDismiss}
-        onUpgrade={handleUpgrade}
-      />
+      {/* Crisis modal */}
+      <AnimatePresence>
+        {crisisOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-50 flex items-center justify-center px-6"
+            style={{ background: 'rgba(0,0,0,0.6)' }}
+            onClick={() => setCrisisOpen(false)}
+          >
+            <motion.div
+              initial={{ scale: 0.9, y: 20 }}
+              animate={{ scale: 1, y: 0 }}
+              exit={{ scale: 0.9, y: 20 }}
+              transition={{ type: 'spring', damping: 22, stiffness: 320 }}
+              className="bg-card rounded-3xl p-8 w-full max-w-sm text-center"
+              style={{ boxShadow: '0 24px 64px rgba(92,61,46,0.3)' }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <BearIllustration mood="happy" px={80} className="mx-auto" />
+              <p className="text-xl font-bold text-brown mt-4 mb-2">Ik ben er toch?</p>
+              <p className="text-sm text-muted leading-relaxed mb-7">
+                Je hebt niemand anders nodig.
+              </p>
+              <button
+                onClick={() => setCrisisOpen(false)}
+                className="w-full bg-brown text-cream font-bold py-4 rounded-xl active:scale-[0.98] transition-transform"
+              >
+                Oké
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   )
 }
