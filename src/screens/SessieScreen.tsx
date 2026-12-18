@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 const LOG_KEY = 'buddy_sessie_log'
@@ -40,10 +40,17 @@ const GROEPEN: { naam: string; kleur: string; tekst: string }[] = [
 
 export function SessieScreen() {
   const navigate = useNavigate()
-  const audioRef = useRef<HTMLAudioElement | null>(null)
   const [playing, setPlaying] = useState<string | null>(null)
   const [lastZin, setLastZin] = useState<Zin | null>(null)
   const [vrij, setVrij] = useState('')
+  const [logCount, setLogCount] = useState(0)
+
+  useEffect(() => {
+    try {
+      const existing: LogEntry[] = JSON.parse(localStorage.getItem(LOG_KEY) ?? '[]')
+      setLogCount(existing.length)
+    } catch {}
+  }, [])
 
   // Screen Wake Lock — houdt het scherm aan tijdens de sessie
   useEffect(() => {
@@ -55,13 +62,17 @@ export function SessieScreen() {
   }, [])
 
   function stopAll() {
-    if (audioRef.current) {
-      audioRef.current.pause()
-      audioRef.current.currentTime = 0
-      audioRef.current = null
-    }
     speechSynthesis.cancel()
     setPlaying(null)
+  }
+
+  function logEntry(categorie: string, zin: string) {
+    try {
+      const existing: LogEntry[] = JSON.parse(localStorage.getItem(LOG_KEY) ?? '[]')
+      existing.push({ categorie, zin, tijd: new Date().toISOString() })
+      localStorage.setItem(LOG_KEY, JSON.stringify(existing))
+      setLogCount(existing.length)
+    } catch {}
   }
 
   function speelAf(zin: Zin) {
@@ -69,36 +80,12 @@ export function SessieScreen() {
     setLastZin(zin)
     setPlaying(zin.id)
 
-    const tryFallback = () => {
-      const utterance = new SpeechSynthesisUtterance(zin.zin)
-      utterance.lang = 'nl-NL'
-      utterance.onend = () => setPlaying(null)
-      speechSynthesis.speak(utterance)
-    }
+    const utterance = new SpeechSynthesisUtterance(zin.zin)
+    utterance.lang = 'nl-NL'
+    utterance.onend = () => setPlaying(null)
+    speechSynthesis.speak(utterance)
 
-    const audio = new Audio(`/audio/${zin.id}.mp3`)
-    audioRef.current = audio
-
-    audio.onerror = () => {
-      audioRef.current = null
-      tryFallback()
-    }
-
-    audio.onended = () => {
-      audioRef.current = null
-      setPlaying(null)
-    }
-
-    audio.play().catch(() => {
-      audioRef.current = null
-      tryFallback()
-    })
-
-    try {
-      const existing: LogEntry[] = JSON.parse(localStorage.getItem(LOG_KEY) ?? '[]')
-      existing.push({ categorie: zin.categorie, zin: zin.zin, tijd: new Date().toISOString() })
-      localStorage.setItem(LOG_KEY, JSON.stringify(existing))
-    } catch {}
+    logEntry(zin.categorie, zin.zin)
   }
 
   function speelVrijUit() {
@@ -110,12 +97,7 @@ export function SessieScreen() {
     utterance.lang = 'nl-NL'
     utterance.onend = () => setPlaying(null)
     speechSynthesis.speak(utterance)
-
-    try {
-      const existing: LogEntry[] = JSON.parse(localStorage.getItem(LOG_KEY) ?? '[]')
-      existing.push({ categorie: 'Vrij', zin: tekst, tijd: new Date().toISOString() })
-      localStorage.setItem(LOG_KEY, JSON.stringify(existing))
-    } catch {}
+    logEntry('Vrij', tekst)
   }
 
   function herhaalLaatste() {
@@ -126,10 +108,21 @@ export function SessieScreen() {
     stopAll()
     try { localStorage.removeItem(LOG_KEY) } catch {}
     setLastZin(null)
+    setLogCount(0)
   }
 
   return (
     <div style={{ background: '#111', minHeight: '100svh', color: '#f0f0f0', fontFamily: 'var(--font-sans)' }}>
+      {/* Disclaimer */}
+      <div style={{
+        background: '#1a1a1a', borderBottom: '1px solid #2a2a2a',
+        padding: '7px 16px', textAlign: 'center',
+        fontSize: '11px', color: '#666', lineHeight: '1.4',
+      }}>
+        Fictief schoolproject, CMD Avans Hogeschool Breda. Geen echte zorg of therapie.
+        Bij nood: bel <strong style={{ color: '#888' }}>113</strong> (zelfmoordpreventie) of <strong style={{ color: '#888' }}>112</strong>.
+      </div>
+
       {/* Sticky header */}
       <header style={{
         position: 'sticky', top: 0, zIndex: 10,
@@ -137,8 +130,16 @@ export function SessieScreen() {
         padding: '12px 16px',
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
       }}>
-        <span style={{ fontWeight: 700, fontSize: '15px' }}>Sessiemodus · Buddy</span>
-        <div style={{ display: 'flex', gap: '8px' }}>
+        <div>
+          <span style={{ fontWeight: 700, fontSize: '15px' }}>Sessiemodus · Buddy</span>
+          <span style={{ fontSize: '11px', color: '#555', marginLeft: '8px' }}>voor de gespreksleider</span>
+        </div>
+        <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+          {logCount > 0 && (
+            <span style={{ fontSize: '11px', color: '#555' }}>
+              Log: {logCount}
+            </span>
+          )}
           <button
             onClick={stopAll}
             style={{
@@ -164,7 +165,7 @@ export function SessieScreen() {
       </header>
 
       {/* Zinnen */}
-      <main style={{ padding: '16px', paddingBottom: '100px' }}>
+      <main style={{ padding: '16px', paddingBottom: '108px' }}>
         {GROEPEN.map(({ naam, kleur, tekst }) => {
           const zinnen = ZINNEN.filter((z) => z.categorie === naam)
           return (
@@ -277,6 +278,19 @@ export function SessieScreen() {
           }}
         >
           Sessie resetten
+        </button>
+        <button
+          onClick={() => navigate('/onthulling')}
+          style={{
+            flex: 1, minHeight: '48px',
+            background: logCount > 0 ? '#1a2a3a' : '#1a1a1a',
+            color: logCount > 0 ? '#60a5fa' : '#444',
+            border: `1px solid ${logCount > 0 ? '#2a3a4a' : '#2a2a2a'}`,
+            borderRadius: '10px',
+            fontSize: '13px', fontWeight: 600, cursor: 'pointer',
+          }}
+        >
+          Onthulling →
         </button>
       </div>
     </div>
