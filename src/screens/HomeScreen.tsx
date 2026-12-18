@@ -5,7 +5,7 @@ import { BearIllustration } from '../components/BearIllustration'
 import { Card } from '../components/Card'
 import { BottomNav } from '../components/BottomNav'
 import { useApp } from '../store/AppContext'
-import { mockBear } from '../data/mockBear'
+import { mockBuddy } from '../data/mockBuddy'
 import { conversations } from '../data/mockConversations'
 
 function BatteryCard({ percentage }: { percentage: number }) {
@@ -67,7 +67,7 @@ export function HomeScreen() {
             transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut' }}
           >
             <BearIllustration
-              mood={mockBear.battery <= 15 ? 'sleeping' : 'happy'}
+              mood={mockBuddy.battery <= 15 ? 'sleeping' : 'happy'}
               px={112}
             />
           </motion.div>
@@ -86,7 +86,7 @@ export function HomeScreen() {
           </Card>
 
           {/* Battery */}
-          <BatteryCard percentage={mockBear.battery} />
+          <BatteryCard percentage={mockBuddy.battery} />
 
           {/* Buddy mist je */}
           {daysSince >= 2 && (
@@ -111,9 +111,9 @@ export function HomeScreen() {
             <h2 className="text-sm font-semibold text-brown mb-3">Vandaag</h2>
             <div className="grid grid-cols-3 gap-2">
               {[
-                { label: 'Gesprekken', value: String(mockBear.conversationsToday) },
-                { label: 'Minuten', value: String(mockBear.minutesToday) },
-                { label: 'Dagstreak', value: `${mockBear.streakDays} 🔥` },
+                { label: 'Gesprekken', value: String(mockBuddy.conversationsToday) },
+                { label: 'Minuten', value: String(mockBuddy.minutesToday) },
+                { label: 'Dagstreak', value: `${mockBuddy.streakDays} 🔥` },
               ].map(({ label, value }) => (
                 <div key={label} className="bg-cream rounded-xl p-3 text-center">
                   <div className="text-xl font-bold text-brown">{value}</div>
@@ -128,7 +128,7 @@ export function HomeScreen() {
             onClick={() => setCrisisOpen(true)}
             className="w-full bg-red-600 text-white font-bold text-base py-4 rounded-xl active:scale-[0.98] transition-transform"
           >
-            Ik voel me niet goed
+            Ik heb het nu zwaar
           </button>
 
           {/* Recent conversations */}
@@ -162,6 +162,10 @@ export function HomeScreen() {
               ))}
             </div>
           </div>
+
+          <p className="text-xs text-muted/50 text-center pb-2">
+            Speculatief ontwerp, geen echte hulp. Bij nood: bel 113.
+          </p>
         </div>
       </div>
 
@@ -199,6 +203,9 @@ export function HomeScreen() {
               >
                 Oké
               </button>
+              <p className="text-xs text-muted/40 mt-4">
+                Speculatief ontwerp, geen echte hulp. Bij nood: bel 113.
+              </p>
             </motion.div>
           </motion.div>
         )}

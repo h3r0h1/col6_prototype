@@ -38,7 +38,7 @@ export function ConversationLogScreen() {
             key={i}
             className={`flex gap-2.5 ${msg.speaker === 'user' ? 'flex-row-reverse' : 'flex-row'}`}
           >
-            {msg.speaker === 'beer' && (
+            {msg.speaker === 'buddy' && (
               <div className="flex-shrink-0 self-end">
                 <BearIllustration mood="happy" px={30} />
               </div>
@@ -78,6 +78,7 @@ export function ConversationLogScreen() {
       {/* Footer */}
       <div className="flex-shrink-0 px-4 py-3 bg-cream border-t border-border">
         <p className="text-xs text-center text-muted/70">Buddy bewaart dit gesprek veilig.</p>
+        <p className="text-xs text-center text-muted/40 mt-1">Speculatief ontwerp, geen echte hulp. Bij nood: bel 113.</p>
       </div>
     </div>
   )
