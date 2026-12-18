@@ -11,7 +11,7 @@ export function ConversationsScreen() {
           <h1 className="text-2xl font-bold text-brown">Gesprekken</h1>
         </div>
 
-        <div className="px-4 pb-6 space-y-2">
+        <div className="px-4 pb-4 space-y-2">
           {conversations.map((conv) => (
             <Link key={conv.id} to={`/gesprek/${conv.id}`} className="block">
               <Card>
@@ -38,6 +38,9 @@ export function ConversationsScreen() {
             </Link>
           ))}
         </div>
+        <p className="text-xs text-muted/50 text-center px-5 pb-6">
+          Speculatief ontwerp, geen echte hulp. Bij nood: bel 113.
+        </p>
       </div>
 
       <BottomNav />

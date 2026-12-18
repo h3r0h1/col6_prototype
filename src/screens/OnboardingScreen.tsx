@@ -90,10 +90,14 @@ export function OnboardingScreen() {
       </div>
 
       {/* Fine print */}
-      <div className="mt-auto">
+      <div className="mt-auto space-y-2">
         <p className="text-xs text-muted/60 text-center leading-relaxed">
-          Buddy is een AI-hulpmiddel en geen vervanging voor professionele zorg.
-          Zorg Dichterbij is een fictieve organisatie.
+          Dit is een fictief ontwerpproject van studenten van CMD, Avans Hogeschool Breda.
+          Buddy is geen echte psycholoog en geen vervanging voor professionele zorg.
+          Zorg Dichterbij bestaat niet.
+        </p>
+        <p className="text-xs text-muted/70 text-center font-semibold leading-relaxed">
+          Bij nood: bel 113 (zelfmoordpreventie) of 112 bij acuut gevaar.
         </p>
       </div>
     </div>
