@@ -7,6 +7,7 @@ import { SettingsScreen } from './screens/SettingsScreen'
 import { SessieScreen } from './screens/SessieScreen'
 import { OnthullingScreen } from './screens/OnthullingScreen'
 import { ConversationsScreen } from './screens/ConversationsScreen'
+import { TherapeutScreen } from './screens/TherapeutScreen'
 
 function RootRedirect() {
   const { state } = useApp()
@@ -25,6 +26,7 @@ export default function App() {
         <Route path="/instellingen" element={<SettingsScreen />} />
         <Route path="/sessie" element={<SessieScreen />} />
         <Route path="/onthulling" element={<OnthullingScreen />} />
+        <Route path="/therapeut" element={<TherapeutScreen />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </div>

@@ -194,9 +194,15 @@ export function SettingsScreen() {
           {/* Therapeutkoppeling */}
           <Card>
             <p className="text-xs text-muted uppercase tracking-wide font-semibold mb-2">Behandelaar</p>
-            <p className="text-sm text-brown leading-relaxed">
+            <p className="text-sm text-brown leading-relaxed mb-3">
               Na 15 maanden ontvangt je behandelaar een samenvatting van Buddy.
             </p>
+            <Link
+              to="/therapeut"
+              className="text-sm text-muted/70 hover:text-muted transition-colors"
+            >
+              Koppel met je therapeut →
+            </Link>
           </Card>
 
           {/* Account */}
@@ -205,7 +211,7 @@ export function SettingsScreen() {
             <div className="space-y-3">
               {[
                 { label: 'E-mailadres', value: 'j.de.vries@email.nl' },
-                { label: 'Factuurnummer', value: 'BEE-2024-004782' },
+                { label: 'Factuurnummer', value: 'BUD-2024-004782' },
                 { label: 'Lid sinds', value: '14 oktober 2024' },
               ].map(({ label, value }) => (
                 <div key={label} className="flex justify-between items-center">
